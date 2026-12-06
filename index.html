@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operation Iron Shield</title>
+  <meta name="description" content="Interactive air warfare wargaming decision-making simulator (fictional, educational).">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js for analytics. If it cannot load (offline), the app falls back to built-in SVG charts. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar" id="topbar" role="banner"></header>
+    <nav class="sidebar" id="sidebar" aria-label="Sections"></nav>
+    <main class="main" id="main" tabindex="-1"></main>
+    <aside class="rightpanel" id="rightpanel" aria-label="Battlefield state"></aside>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:20px;color:#fff">This simulator requires JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,1423 @@
+{
+  "id": "operation-iron-shield",
+  "name": "OPERATION IRON SHIELD",
+  "version": "1.0.0",
+  "classification": "UNCLASSIFIED // FICTIONAL TRAINING SCENARIO",
+  "description": "Two fictional neighbouring countries, State A (Blue) and State B (Red), are experiencing escalating geopolitical tensions over the disputed Varn Highlands. An airspace security crisis has developed. Blue Force must protect its sovereign airspace, keep its airbases operationally available and safeguard critical civilian infrastructure across a 72-hour crisis window while keeping escalation under control.",
+  "durationHours": 72,
+  "turnHours": 6,
+  "turns": 12,
+  "clockStart": {
+    "day": 1,
+    "hour": 6
+  },
+  "constraints": [
+    "Civilian safety: positive identification is required before any escalatory response; protection of civilians and civilian infrastructure takes precedence.",
+    "Lawful command authority: any action beyond a defensive posture requires referral to the national command authority.",
+    "Proportionality: Blue responses must be defensive and proportionate to the assessed threat.",
+    "Abstraction: all forces, locations and capabilities are fictional game resources, not real-world specifications."
+  ],
+  "locations": {
+    "blueState": "State A",
+    "redState": "State B",
+    "disputed": "Varn Highlands",
+    "blueBases": [
+      {
+        "id": "kestrel",
+        "name": "Kestrel Air Base",
+        "x": 170,
+        "y": 110
+      },
+      {
+        "id": "harrow",
+        "name": "Harrow Air Base",
+        "x": 120,
+        "y": 265
+      },
+      {
+        "id": "tamsin",
+        "name": "Tamsin Air Base",
+        "x": 250,
+        "y": 205
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "lumen",
+        "name": "Lumen Grid Station",
+        "x": 255,
+        "y": 80
+      },
+      {
+        "id": "celdra",
+        "name": "Port Celdra",
+        "x": 70,
+        "y": 330
+      },
+      {
+        "id": "arvel",
+        "name": "Arvel Water Works",
+        "x": 245,
+        "y": 315
+      }
+    ]
+  },
+  "blueInventory": [
+    {
+      "key": "mr",
+      "label": "Multirole aircraft",
+      "qty": 24
+    },
+    {
+      "key": "awacs",
+      "label": "AWACS aircraft",
+      "qty": 2
+    },
+    {
+      "key": "tanker",
+      "label": "Tanker aircraft",
+      "qty": 2
+    },
+    {
+      "key": "recce",
+      "label": "Reconnaissance aircraft",
+      "qty": 2
+    },
+    {
+      "key": "gbad",
+      "label": "Ground-based air defence units",
+      "qty": 4
+    },
+    {
+      "key": "log",
+      "label": "Logistics support units",
+      "qty": 4
+    }
+  ],
+  "redInventory": [
+    {
+      "key": "mr",
+      "label": "Multirole aircraft",
+      "qty": 30
+    },
+    {
+      "key": "strike",
+      "label": "Strike aircraft",
+      "qty": 12
+    },
+    {
+      "key": "aewc",
+      "label": "AEW&C aircraft",
+      "qty": 1
+    },
+    {
+      "key": "ew",
+      "label": "Electronic warfare support units",
+      "qty": 2
+    },
+    {
+      "key": "gbad",
+      "label": "Ground-based air defence units",
+      "qty": 3
+    },
+    {
+      "key": "uav",
+      "label": "Reconnaissance UAVs",
+      "qty": 6
+    }
+  ],
+  "variables": {
+    "readiness": {
+      "label": "Blue operational readiness",
+      "short": "Readiness",
+      "init": 90,
+      "polarity": 1,
+      "side": "blue",
+      "drivers": "Sortie-generation tempo, generation posture (surge / sustain / maintain), reserves, logistics availability and decision latency."
+    },
+    "intel": {
+      "label": "Blue intelligence confidence",
+      "short": "Intel confidence",
+      "init": 65,
+      "polarity": 1,
+      "side": "blue",
+      "drivers": "ISR tasking, information ageing (−5 per period, −7 above 75), verification, flagged reports and intelligence injects."
+    },
+    "coord": {
+      "label": "Blue coordination",
+      "short": "Coordination",
+      "init": 75,
+      "polarity": 1,
+      "side": "blue",
+      "drivers": "COP fusion, re-tasking friction, communications disruption, Red electronic interference and contingency procedures."
+    },
+    "resources": {
+      "label": "Blue resource availability",
+      "short": "Resources",
+      "init": 100,
+      "polarity": 1,
+      "side": "blue",
+      "drivers": "Mission consumption, ISR surges and logistics resupply (1.8 per available logistics unit per period)."
+    },
+    "infra": {
+      "label": "Infrastructure protection",
+      "short": "Infrastructure",
+      "init": 80,
+      "polarity": 1,
+      "side": "blue",
+      "drivers": "Infrastructure coverage versus Red pressure, civilian alerts and coordination with civil authorities."
+    },
+    "morale": {
+      "label": "Blue force morale",
+      "short": "Morale",
+      "init": 85,
+      "polarity": 1,
+      "side": "blue",
+      "drivers": "Mission outcomes, surge fatigue, decision latency and unchallenged incidents."
+    },
+    "redActivity": {
+      "label": "Red activity level",
+      "short": "Red activity",
+      "init": 55,
+      "polarity": -1,
+      "side": "red",
+      "drivers": "Red behaviour profile, Blue deterrent effect, diplomatic initiatives and Blue decision delays."
+    },
+    "redReadiness": {
+      "label": "Red operational readiness",
+      "short": "Red readiness",
+      "init": 90,
+      "polarity": -1,
+      "side": "red",
+      "drivers": "Red activity intensity and rest periods."
+    },
+    "sa": {
+      "label": "Situational awareness",
+      "short": "Situational aw.",
+      "init": 60,
+      "polarity": 1,
+      "side": "blue",
+      "drivers": "Assessment depth, COP fusion, surveillance coverage and decay (−4 per period, −7 above 75)."
+    },
+    "escalation": {
+      "label": "Escalation level",
+      "short": "Escalation",
+      "init": 20,
+      "polarity": -1,
+      "side": "white",
+      "drivers": "Red actions, Blue intent and posture, incidents, civilian safety events, communication failures and diplomatic initiatives."
+    }
+  },
+  "adjudicationWeights": {
+    "decisionQuality": 0.3,
+    "resourceReadiness": 0.25,
+    "intelConfidence": 0.2,
+    "coordination": 0.15,
+    "environment": 0.1
+  },
+  "escalationStages": [
+    {
+      "n": 1,
+      "name": "Normal monitoring",
+      "min": 0
+    },
+    {
+      "n": 2,
+      "name": "Heightened vigilance",
+      "min": 17
+    },
+    {
+      "n": 3,
+      "name": "Airspace security crisis",
+      "min": 34
+    },
+    {
+      "n": 4,
+      "name": "Sustained military confrontation",
+      "min": 50
+    },
+    {
+      "n": 5,
+      "name": "Severe regional escalation",
+      "min": 67
+    },
+    {
+      "n": 6,
+      "name": "Strategic crisis",
+      "min": 84
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "title": "Protect sovereign airspace",
+      "criterion": "Average airspace-defence effectiveness ≥ 60 across executed periods"
+    },
+    {
+      "id": "O2",
+      "title": "Maintain airbase operational availability",
+      "criterion": "Final Blue operational readiness ≥ 60"
+    },
+    {
+      "id": "O3",
+      "title": "Safeguard critical civilian infrastructure",
+      "criterion": "Final infrastructure protection ≥ 70 and no civilian infrastructure incident"
+    },
+    {
+      "id": "O4",
+      "title": "Control escalation",
+      "criterion": "Final escalation stage ≤ 3 and peak stage ≤ 4"
+    },
+    {
+      "id": "O5",
+      "title": "Preserve force sustainability",
+      "criterion": "Final resource availability ≥ 35"
+    },
+    {
+      "id": "O6",
+      "title": "Sustain defence through the crisis window",
+      "criterion": "Reach H+72, or conclude early with escalation at stage ≤ 2"
+    }
+  ],
+  "weather": [
+    {
+      "id": "clear",
+      "label": "Clear",
+      "suit": 92,
+      "p": 0.42
+    },
+    {
+      "id": "scattered",
+      "label": "Scattered cloud",
+      "suit": 80,
+      "p": 0.26
+    },
+    {
+      "id": "haze",
+      "label": "Low cloud / haze",
+      "suit": 62,
+      "p": 0.2
+    },
+    {
+      "id": "storm",
+      "label": "Storm front",
+      "suit": 42,
+      "p": 0.12
+    }
+  ],
+  "missions": [
+    {
+      "id": "dca",
+      "label": "Defensive counter-air patrol",
+      "assets": "Multirole (DCA)",
+      "allocKeys": [
+        "dca"
+      ]
+    },
+    {
+      "id": "qra",
+      "label": "Quick reaction alert",
+      "assets": "Multirole (QRA)",
+      "allocKeys": [
+        "qra"
+      ]
+    },
+    {
+      "id": "infraCap",
+      "label": "Infrastructure protection patrol",
+      "assets": "Multirole (infrastructure)",
+      "allocKeys": [
+        "infra"
+      ]
+    },
+    {
+      "id": "aew",
+      "label": "Airborne early-warning orbit",
+      "assets": "AWACS",
+      "allocKeys": [
+        "awacs"
+      ]
+    },
+    {
+      "id": "isr",
+      "label": "ISR collection",
+      "assets": "Reconnaissance + escorts",
+      "allocKeys": [
+        "recce",
+        "escort"
+      ]
+    },
+    {
+      "id": "aar",
+      "label": "Air-to-air refuelling support",
+      "assets": "Tanker",
+      "allocKeys": [
+        "tanker"
+      ]
+    },
+    {
+      "id": "gbadBase",
+      "label": "GBAD airbase defence posture",
+      "assets": "GBAD (airbases)",
+      "allocKeys": [
+        "gbadBase"
+      ]
+    },
+    {
+      "id": "gbadInfra",
+      "label": "GBAD infrastructure coverage",
+      "assets": "GBAD (infrastructure)",
+      "allocKeys": [
+        "gbadInfra"
+      ]
+    }
+  ],
+  "allocationPresets": {
+    "surveillance": {
+      "label": "Surveillance-weighted",
+      "dca": 6,
+      "qra": 4,
+      "infra": 3,
+      "escort": 4,
+      "awacs": 2,
+      "tanker": 1,
+      "recce": 2,
+      "gbadBase": 2,
+      "gbadInfra": 2,
+      "reserveMode": "alert"
+    },
+    "reserves": {
+      "label": "Defensive reserves",
+      "dca": 5,
+      "qra": 4,
+      "infra": 3,
+      "escort": 1,
+      "awacs": 1,
+      "tanker": 1,
+      "recce": 1,
+      "gbadBase": 2,
+      "gbadInfra": 2,
+      "reserveMode": "alert"
+    },
+    "airbase": {
+      "label": "Airbase protection",
+      "dca": 5,
+      "qra": 8,
+      "infra": 2,
+      "escort": 1,
+      "awacs": 1,
+      "tanker": 1,
+      "recce": 1,
+      "gbadBase": 3,
+      "gbadInfra": 1,
+      "reserveMode": "alert"
+    },
+    "contingency": {
+      "label": "Contingency reserve",
+      "dca": 4,
+      "qra": 3,
+      "infra": 2,
+      "escort": 1,
+      "awacs": 1,
+      "tanker": 1,
+      "recce": 1,
+      "gbadBase": 2,
+      "gbadInfra": 2,
+      "reserveMode": "held"
+    }
+  },
+  "redProfiles": {
+    "Cautious": {
+      "desc": "Prioritises force preservation; limited, low-risk activity.",
+      "objective": "Preserve Red force while monitoring Blue responsiveness",
+      "activityTarget": 40,
+      "weights": {
+        "probe": 3,
+        "uavrecon": 3,
+        "standdown": 3,
+        "ew": 1,
+        "feint": 1
+      }
+    },
+    "Opportunistic": {
+      "desc": "Responds to perceived Blue vulnerabilities.",
+      "objective": "Exploit perceived gaps in Blue defensive coverage",
+      "activityTarget": 55,
+      "weights": {
+        "probe": 2,
+        "surge": 1,
+        "ew": 2,
+        "uavrecon": 2,
+        "infra": 2,
+        "feint": 1
+      }
+    },
+    "Persistent": {
+      "desc": "Maintains pressure over multiple periods.",
+      "objective": "Sustain pressure on Blue force generation and endurance",
+      "activityTarget": 68,
+      "weights": {
+        "probe": 3,
+        "surge": 3,
+        "ew": 2,
+        "infra": 2
+      }
+    },
+    "De-escalatory": {
+      "desc": "Reduces simulated activity.",
+      "objective": "Signal restraint while preserving negotiating options",
+      "activityTarget": 25,
+      "weights": {
+        "standdown": 5,
+        "uavrecon": 2,
+        "probe": 1
+      }
+    },
+    "Unpredictable": {
+      "desc": "Introduces uncertain events and ambiguity.",
+      "objective": "Create ambiguity to degrade Blue decision-making",
+      "activityTarget": null,
+      "weights": {
+        "probe": 2,
+        "surge": 1,
+        "ew": 2,
+        "uavrecon": 1,
+        "infra": 1,
+        "standdown": 1,
+        "feint": 3
+      }
+    }
+  },
+  "redActions": {
+    "probe": {
+      "label": "Boundary probing activity",
+      "desc": "Abstract patrol activity near the disputed boundary testing Blue responsiveness.",
+      "pressure": {
+        "airspace": 50,
+        "airbase": 15,
+        "infra": 10,
+        "surv": 20
+      },
+      "intensity": 0.8,
+      "esc": 2
+    },
+    "surge": {
+      "label": "Large-scale air activity surge",
+      "desc": "A broad increase in Red air activity across the region.",
+      "pressure": {
+        "airspace": 75,
+        "airbase": 40,
+        "infra": 35,
+        "surv": 30
+      },
+      "intensity": 1.15,
+      "esc": 5
+    },
+    "ew": {
+      "label": "Electronic interference",
+      "desc": "Abstract interference degrading Blue sensors and communications.",
+      "pressure": {
+        "airspace": 30,
+        "airbase": 15,
+        "infra": 10,
+        "surv": 65
+      },
+      "intensity": 0.9,
+      "esc": 2,
+      "coordHit": 4
+    },
+    "uavrecon": {
+      "label": "UAV reconnaissance sweeps",
+      "desc": "Red reconnaissance UAVs gather information on Blue posture.",
+      "pressure": {
+        "airspace": 30,
+        "airbase": 20,
+        "infra": 25,
+        "surv": 35
+      },
+      "intensity": 0.6,
+      "esc": 1,
+      "confGain": 8
+    },
+    "infra": {
+      "label": "Pressure toward infrastructure region",
+      "desc": "Activity concentrated toward the region containing Blue civilian infrastructure.",
+      "pressure": {
+        "airspace": 35,
+        "airbase": 10,
+        "infra": 70,
+        "surv": 20
+      },
+      "intensity": 1,
+      "esc": 4
+    },
+    "standdown": {
+      "label": "Reduced activity / stand-down",
+      "desc": "Red reduces activity, possibly to rest forces or signal restraint.",
+      "pressure": {
+        "airspace": 10,
+        "airbase": 10,
+        "infra": 10,
+        "surv": 10
+      },
+      "intensity": 0.25,
+      "esc": -3
+    },
+    "feint": {
+      "label": "Ambiguous / deceptive movements",
+      "desc": "Movements intended to create ambiguity about Red intent.",
+      "pressure": {
+        "airspace": 45,
+        "airbase": 25,
+        "infra": 20,
+        "surv": 30
+      },
+      "intensity": 0.7,
+      "esc": 1,
+      "deceptive": true
+    }
+  },
+  "injects": [
+    {
+      "id": "INJ01",
+      "code": "INJECT 01",
+      "title": "Intelligence Discrepancy",
+      "scheduledTurn": 1,
+      "reliability": 55,
+      "significance": "High",
+      "intelEvent": true,
+      "description": "Two intelligence reports on the disputed sector disagree. A signals summary (source rating B) indicates Red strike aircraft relocating toward forward airfields; an imagery report (source rating C) assesses the same airfields as hosting routine training.",
+      "truths": [
+        {
+          "id": "sigint",
+          "p": 0.5,
+          "label": "The signals report was correct (relocation underway)"
+        },
+        {
+          "id": "imagery",
+          "p": 0.5,
+          "label": "The imagery report was correct (routine training)"
+        }
+      ],
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept the higher-rated (signals) assessment",
+          "desc": "Act on the B-rated report without further verification.",
+          "time": 0.25,
+          "effects": {
+            "intel": 3
+          },
+          "quality": {
+            "default": 60,
+            "byTruth": {
+              "sigint": 78,
+              "imagery": 35
+            }
+          },
+          "correctFor": [
+            "sigint"
+          ],
+          "outcomes": {
+            "sigint": {
+              "effects": {
+                "sa": 4
+              },
+              "note": "The accepted report was accurate; Blue gained early warning."
+            },
+            "imagery": {
+              "effects": {
+                "intel": -8,
+                "escalation": 2
+              },
+              "note": "The accepted report was wrong; Blue raised its alert posture unnecessarily and confidence fell when the error emerged."
+            }
+          }
+        },
+        {
+          "id": "verify",
+          "label": "Verify — task collection to resolve the discrepancy",
+          "desc": "Commit collection effort and time to establish which report is correct.",
+          "time": 2,
+          "effects": {
+            "resources": -3,
+            "intel": 6,
+            "sa": 3
+          },
+          "quality": {
+            "default": 80
+          },
+          "correctFor": [
+            "sigint",
+            "imagery"
+          ],
+          "specials": [
+            "gapResolved"
+          ],
+          "outcomes": {
+            "any": {
+              "note": "Verification resolved the discrepancy at the cost of time and collection effort."
+            }
+          }
+        },
+        {
+          "id": "flag",
+          "label": "Flag uncertainty and brief both assessments",
+          "desc": "Present both assessments with explicit confidence levels; no commitment.",
+          "time": 0.5,
+          "effects": {
+            "intel": -3,
+            "coord": 3
+          },
+          "quality": {
+            "default": 70
+          },
+          "correctFor": [
+            "sigint",
+            "imagery"
+          ],
+          "outcomes": {
+            "any": {
+              "note": "The uncertainty was managed explicitly; planning used hedged assumptions."
+            }
+          }
+        }
+      ],
+      "noDecision": {
+        "effects": {
+          "intel": -5,
+          "coord": -3
+        },
+        "note": "The discrepancy was never resolved and both reports circulated without guidance."
+      }
+    },
+    {
+      "id": "INJ02",
+      "code": "INJECT 02",
+      "title": "Communication Disruption",
+      "scheduledTurn": 3,
+      "reliability": 85,
+      "significance": "High",
+      "description": "The primary command data link between the Air Operations Centre and two airbases becomes intermittent. The cause is undetermined (technical fault or deliberate interference).",
+      "truths": [
+        {
+          "id": "technical",
+          "p": 0.6,
+          "label": "Technical fault"
+        },
+        {
+          "id": "interference",
+          "p": 0.4,
+          "label": "Deliberate interference"
+        }
+      ],
+      "options": [
+        {
+          "id": "maintain",
+          "label": "Maintain operations on the degraded network",
+          "desc": "Accept degraded coordination to keep tempo.",
+          "time": 0,
+          "effects": {
+            "coord": -8
+          },
+          "quality": {
+            "default": 50,
+            "byTruth": {
+              "interference": 35
+            }
+          },
+          "outcomes": {
+            "interference": {
+              "effects": {
+                "coord": -6,
+                "escalation": 2
+              },
+              "note": "Interference persisted; coordination degraded further and misunderstandings raised tension."
+            },
+            "technical": {
+              "note": "The fault cleared after three hours; tempo was maintained at reduced coordination."
+            }
+          }
+        },
+        {
+          "id": "pause",
+          "label": "Pause non-essential decisions until restored",
+          "desc": "Wait for the network to recover before committing further decisions.",
+          "time": 3,
+          "effects": {
+            "coord": -2,
+            "readiness": -2
+          },
+          "quality": {
+            "default": 58
+          },
+          "outcomes": {
+            "any": {
+              "note": "The pause protected coordination but consumed decision time in this period."
+            }
+          }
+        },
+        {
+          "id": "contingency",
+          "label": "Switch to contingency coordination procedures",
+          "desc": "Move to pre-planned alternate communications and liaison procedures.",
+          "time": 1,
+          "effects": {
+            "coord": -3,
+            "resources": -2
+          },
+          "quality": {
+            "default": 80
+          },
+          "outcomes": {
+            "any": {
+              "effects": {
+                "coord": 2
+              },
+              "note": "Contingency procedures restored coordination quickly."
+            }
+          }
+        }
+      ],
+      "noDecision": {
+        "effects": {
+          "coord": -10,
+          "escalation": 2
+        },
+        "note": "No guidance was issued; units improvised and coordination collapsed temporarily."
+      }
+    },
+    {
+      "id": "INJ03",
+      "code": "INJECT 03",
+      "title": "Unexpected Airspace Activity",
+      "scheduledTurn": 4,
+      "reliability": 45,
+      "significance": "Critical",
+      "description": "An unidentified aircraft is tracked entering a monitored region near the boundary. It is not responding on standard frequencies and its flight profile is ambiguous.",
+      "truths": [
+        {
+          "id": "civil",
+          "p": 0.55,
+          "label": "Civil aircraft with a radio/transponder fault"
+        },
+        {
+          "id": "uav",
+          "p": 0.3,
+          "label": "Red reconnaissance UAV"
+        },
+        {
+          "id": "probe",
+          "p": 0.15,
+          "label": "Red airspace probe"
+        }
+      ],
+      "constraint": "Civilian safety: positive identification is required before any escalatory response. Lawful authority: escalation beyond defensive posture requires the national command authority.",
+      "options": [
+        {
+          "id": "identify",
+          "label": "Request identification (QRA to identify and shadow)",
+          "desc": "Launch quick-reaction aircraft to positively identify and shadow the track.",
+          "time": 0.5,
+          "effects": {
+            "resources": -2,
+            "readiness": -1
+          },
+          "quality": {
+            "default": 80,
+            "byTruth": {
+              "civil": 85,
+              "uav": 80,
+              "probe": 78
+            }
+          },
+          "outcomes": {
+            "civil": {
+              "effects": {
+                "escalation": -1
+              },
+              "note": "Identified as a civil aircraft with a radio fault and escorted safely."
+            },
+            "uav": {
+              "effects": {
+                "sa": 4,
+                "intel": 3
+              },
+              "note": "Identified as a Red reconnaissance UAV; its presence was documented."
+            },
+            "probe": {
+              "effects": {
+                "escalation": 1,
+                "morale": 2
+              },
+              "note": "Identified as a Red probe, which withdrew after being shadowed."
+            }
+          }
+        },
+        {
+          "id": "monitor",
+          "label": "Monitor with surveillance assets only",
+          "desc": "Track the aircraft without launching assets.",
+          "time": 0,
+          "effects": {},
+          "quality": {
+            "default": 55,
+            "byTruth": {
+              "civil": 70,
+              "uav": 55,
+              "probe": 35
+            }
+          },
+          "outcomes": {
+            "probe": {
+              "effects": {
+                "escalation": 3,
+                "infra": -3,
+                "morale": -3
+              },
+              "note": "The probe went unchallenged and Red judged Blue unresponsive."
+            },
+            "uav": {
+              "effects": {},
+              "specials": [
+                "redConf:8"
+              ],
+              "note": "The UAV completed its collection unchallenged."
+            },
+            "civil": {
+              "note": "The civil aircraft regained contact and left the region."
+            }
+          }
+        },
+        {
+          "id": "escalate",
+          "label": "Escalate to heightened defensive readiness",
+          "desc": "Raise the defensive alert state across the sector.",
+          "time": 0.5,
+          "effects": {
+            "readiness": -3,
+            "escalation": 5
+          },
+          "quality": {
+            "default": 50,
+            "byTruth": {
+              "civil": 30,
+              "uav": 50,
+              "probe": 65
+            }
+          },
+          "outcomes": {
+            "civil": {
+              "effects": {
+                "escalation": 3
+              },
+              "specials": [
+                "breach"
+              ],
+              "note": "Raising alert against an unidentified civil aircraft without identification risked civilian safety (constraint breach)."
+            },
+            "uav": {
+              "note": "Heightened readiness deterred further UAV activity but raised tension."
+            },
+            "probe": {
+              "effects": {
+                "morale": 2
+              },
+              "note": "Heightened readiness deterred the probe."
+            }
+          }
+        },
+        {
+          "id": "refer",
+          "label": "Refer to the national command authority",
+          "desc": "Refer the situation upward and await direction.",
+          "time": 1.5,
+          "effects": {
+            "coord": 2
+          },
+          "quality": {
+            "default": 65,
+            "byTruth": {
+              "civil": 72,
+              "uav": 68,
+              "probe": 55
+            }
+          },
+          "outcomes": {
+            "probe": {
+              "effects": {
+                "morale": -2
+              },
+              "note": "Referral was lawful but slow; the probe withdrew before direction arrived."
+            },
+            "any": {
+              "note": "The referral was handled within lawful authority."
+            }
+          }
+        }
+      ],
+      "noDecision": {
+        "effects": {
+          "escalation": 3,
+          "morale": -3
+        },
+        "specials": [
+          "breach"
+        ],
+        "note": "No decision was taken on an unidentified track — a failure of the identification constraint."
+      }
+    },
+    {
+      "id": "INJ04",
+      "code": "INJECT 04",
+      "title": "Logistics Constraint",
+      "scheduledTurn": 6,
+      "reliability": 90,
+      "significance": "Moderate",
+      "description": "One tanker aircraft and one logistics support unit become unavailable for 12 hours due to a maintenance and supply-chain fault.",
+      "onTrigger": {
+        "unavail": {
+          "tanker": 1,
+          "log": 1
+        },
+        "turns": 2
+      },
+      "truths": [
+        {
+          "id": "fact",
+          "p": 1,
+          "label": "Confirmed constraint"
+        }
+      ],
+      "options": [
+        {
+          "id": "reprioritise",
+          "label": "Reprioritise resources to sustain core missions",
+          "desc": "Shift stocks and support to keep planned missions running.",
+          "time": 1,
+          "effects": {
+            "resources": -4,
+            "coord": 2
+          },
+          "quality": {
+            "default": 72
+          }
+        },
+        {
+          "id": "reduce",
+          "label": "Reduce planned activity this period",
+          "desc": "Accept reduced coverage to protect readiness and stocks.",
+          "time": 0.5,
+          "effects": {
+            "readiness": 3,
+            "morale": -2
+          },
+          "specials": [
+            "covAll:0.9"
+          ],
+          "quality": {
+            "default": 62
+          }
+        }
+      ],
+      "noDecision": {
+        "effects": {
+          "readiness": -4,
+          "resources": -3
+        },
+        "note": "Units absorbed the shortfall without direction, wasting effort."
+      }
+    },
+    {
+      "id": "INJ05",
+      "code": "INJECT 05",
+      "title": "Civilian Infrastructure Alert",
+      "scheduledTurn": 7,
+      "reliability": 50,
+      "significance": "Critical",
+      "description": "Civil authorities at the Lumen Grid Station report a potential security incident and request support. Details are incomplete.",
+      "truths": [
+        {
+          "id": "real",
+          "p": 0.45,
+          "label": "A genuine security incident"
+        },
+        {
+          "id": "false",
+          "p": 0.55,
+          "label": "A false alarm"
+        }
+      ],
+      "constraint": "Civilian safety takes precedence; coordinate with civil authorities, who retain primacy for civilian security incidents.",
+      "options": [
+        {
+          "id": "reassess",
+          "label": "Reassess priorities toward infrastructure protection",
+          "desc": "Shift coverage toward infrastructure this period.",
+          "time": 1,
+          "effects": {
+            "infra": 6,
+            "readiness": -2
+          },
+          "specials": [
+            "cov:infra:1.15"
+          ],
+          "quality": {
+            "default": 65,
+            "byTruth": {
+              "real": 80,
+              "false": 55
+            }
+          }
+        },
+        {
+          "id": "coordinate",
+          "label": "Coordinate with civilian authorities",
+          "desc": "Establish a joint assessment with the civil authorities.",
+          "time": 1,
+          "effects": {
+            "coord": 4,
+            "infra": 3
+          },
+          "quality": {
+            "default": 80,
+            "byTruth": {
+              "real": 78,
+              "false": 82
+            }
+          },
+          "outcomes": {
+            "real": {
+              "effects": {
+                "infra": -4
+              },
+              "note": "The joint response limited the impact of a genuine incident."
+            },
+            "false": {
+              "note": "The joint assessment quickly confirmed a false alarm."
+            }
+          }
+        },
+        {
+          "id": "both",
+          "label": "Reassess priorities and coordinate with civil authorities",
+          "desc": "Do both: shift coverage and coordinate jointly (most time-intensive).",
+          "time": 2,
+          "effects": {
+            "infra": 8,
+            "coord": 3,
+            "readiness": -2
+          },
+          "specials": [
+            "cov:infra:1.15"
+          ],
+          "quality": {
+            "default": 75,
+            "byTruth": {
+              "real": 88,
+              "false": 62
+            }
+          }
+        },
+        {
+          "id": "monitor",
+          "label": "Monitor only",
+          "desc": "Await further information before acting.",
+          "time": 0,
+          "effects": {},
+          "quality": {
+            "default": 45,
+            "byTruth": {
+              "real": 25,
+              "false": 65
+            }
+          },
+          "outcomes": {
+            "real": {
+              "effects": {
+                "infra": -12,
+                "escalation": 4
+              },
+              "specials": [
+                "civInc"
+              ],
+              "note": "A genuine incident developed without support — a civilian infrastructure incident."
+            },
+            "false": {
+              "note": "The alert proved false."
+            }
+          }
+        }
+      ],
+      "noDecision": {
+        "effects": {
+          "infra": -8,
+          "escalation": 2
+        },
+        "specials": [
+          "civInc"
+        ],
+        "note": "The civil authorities received no response; the incident was handled late."
+      }
+    },
+    {
+      "id": "INJ06",
+      "code": "INJECT 06",
+      "title": "Diplomatic Intervention",
+      "scheduledTurn": 9,
+      "reliability": 70,
+      "significance": "High",
+      "truthMode": "redProfile",
+      "description": "A neutral third-party state proposes a 24-hour mutual reduction in air activity near the disputed region, mediated by an international organisation.",
+      "truths": [
+        {
+          "id": "genuine",
+          "p": 0.65,
+          "label": "Red reciprocates the initiative"
+        },
+        {
+          "id": "exploit",
+          "p": 0.35,
+          "label": "Red seeks to exploit a Blue pause"
+        }
+      ],
+      "truthByProfile": {
+        "Cautious": 0.75,
+        "Opportunistic": 0.4,
+        "Persistent": 0.45,
+        "De-escalatory": 0.92,
+        "Unpredictable": 0.55
+      },
+      "options": [
+        {
+          "id": "maintain",
+          "label": "Maintain current posture",
+          "desc": "Neither endorse nor reject; keep the current defensive posture.",
+          "time": 0,
+          "effects": {
+            "morale": 1
+          },
+          "quality": {
+            "default": 60,
+            "byTruth": {
+              "genuine": 50,
+              "exploit": 75
+            }
+          },
+          "outcomes": {
+            "genuine": {
+              "effects": {
+                "escalation": 2
+              },
+              "note": "A de-escalation opportunity was not taken up."
+            },
+            "exploit": {
+              "note": "The unchanged posture denied Red any opportunity."
+            }
+          }
+        },
+        {
+          "id": "reassess",
+          "label": "Reassess objectives in light of the initiative",
+          "desc": "Review objectives while keeping options open.",
+          "time": 1.5,
+          "effects": {
+            "coord": 2,
+            "escalation": -3
+          },
+          "quality": {
+            "default": 70
+          }
+        },
+        {
+          "id": "deescalate",
+          "label": "Recommend de-escalation to the national authority",
+          "desc": "Recommend acceptance of the mutual reduction.",
+          "time": 1,
+          "effects": {
+            "escalation": -10,
+            "readiness": 3
+          },
+          "specials": [
+            "deesc"
+          ],
+          "quality": {
+            "default": 75,
+            "byTruth": {
+              "genuine": 88,
+              "exploit": 50
+            }
+          },
+          "outcomes": {
+            "genuine": {
+              "effects": {
+                "escalation": -5,
+                "redActivity": -10
+              },
+              "specials": [
+                "redShift:De-escalatory:0.75"
+              ],
+              "note": "Red reciprocated; activity fell and tension eased."
+            },
+            "exploit": {
+              "effects": {
+                "infra": -5,
+                "redActivity": 8
+              },
+              "note": "Red exploited the pause before returning to the initiative."
+            }
+          }
+        }
+      ],
+      "noDecision": {
+        "effects": {
+          "escalation": 3
+        },
+        "note": "The diplomatic initiative lapsed without a Blue response."
+      }
+    }
+  ],
+  "randomEvents": [
+    {
+      "id": "wx",
+      "title": "Weather front moves in",
+      "text": "A storm front reduces environmental suitability for this period.",
+      "effects": {},
+      "specials": [
+        "weather:storm"
+      ],
+      "sev": "amber"
+    },
+    {
+      "id": "awacsFault",
+      "title": "AWACS technical fault",
+      "text": "One AWACS aircraft is unavailable for the next period.",
+      "effects": {
+        "sa": -3
+      },
+      "specials": [
+        "unavail:awacs:1:1"
+      ],
+      "sev": "amber"
+    },
+    {
+      "id": "allyIntel",
+      "title": "Partner intelligence sharing",
+      "text": "A partner nation shares a relevant assessment.",
+      "effects": {
+        "intel": 5,
+        "sa": 3
+      },
+      "sev": "green"
+    },
+    {
+      "id": "maint",
+      "title": "Maintenance backlog",
+      "text": "Unscheduled maintenance reduces generation capacity.",
+      "effects": {
+        "readiness": -4
+      },
+      "sev": "amber"
+    },
+    {
+      "id": "civAir",
+      "title": "Civil air-traffic surge",
+      "text": "Heavy civil traffic in a monitored corridor increases identification workload.",
+      "effects": {
+        "sa": -3,
+        "coord": -2
+      },
+      "sev": "amber"
+    },
+    {
+      "id": "logArrive",
+      "title": "Logistics convoy arrives",
+      "text": "A resupply convoy arrives ahead of schedule.",
+      "effects": {
+        "resources": 5
+      },
+      "sev": "green"
+    }
+  ],
+  "intelGapPool": [
+    {
+      "id": "intent",
+      "text": "Red strategic intent for the next 12 hours",
+      "links": [
+        "probe",
+        "surge",
+        "standdown",
+        "feint"
+      ]
+    },
+    {
+      "id": "strike",
+      "text": "Readiness and disposition of Red strike aircraft",
+      "links": [
+        "surge",
+        "infra"
+      ]
+    },
+    {
+      "id": "ew",
+      "text": "Status of Red electronic warfare support units",
+      "links": [
+        "ew"
+      ]
+    },
+    {
+      "id": "uav",
+      "text": "Tasking of Red reconnaissance UAVs",
+      "links": [
+        "uavrecon",
+        "infra"
+      ]
+    },
+    {
+      "id": "aewc",
+      "text": "Red AEW&C orbit status",
+      "links": [
+        "surge",
+        "probe"
+      ]
+    },
+    {
+      "id": "feint",
+      "text": "Whether reported Red movements are deceptive",
+      "links": [
+        "feint"
+      ]
+    },
+    {
+      "id": "infraint",
+      "text": "Red interest in the civilian infrastructure region",
+      "links": [
+        "infra",
+        "uavrecon"
+      ]
+    },
+    {
+      "id": "gbad",
+      "text": "Red ground-based air defence posture",
+      "links": [
+        "standdown",
+        "probe"
+      ]
+    }
+  ],
+  "scoring": {
+    "composite": {
+      "decision": 0.2,
+      "intel": 0.15,
+      "resource": 0.15,
+      "mission": 0.2,
+      "civil": 0.15,
+      "escalation": 0.15
+    },
+    "meBands": {
+      "decisive": 75,
+      "effective": 60,
+      "partial": 45
+    }
+  }
+}

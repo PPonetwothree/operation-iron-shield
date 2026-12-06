@@ -1,0 +1,8 @@
+.claude/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Other projects in this folder (not part of Iron Shield)
+/OP Sindoor/
+/basic/
